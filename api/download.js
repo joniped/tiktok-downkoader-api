@@ -37,8 +37,8 @@ function parseRegion(locationCreated) {
 }
 
 /**
- * Converts relative paths (/video/media/...) into absolute HTTPS URLs
- * so Android DownloadManager does not crash with "Can only download HTTP/HTTPS URIs".
+ * Normalizes relative paths to fully qualified HTTPS URLs
+ * Prevents Android DownloadManager crashes on relative paths
  */
 function ensureAbsoluteUrl(mediaUrl) {
   if (!mediaUrl || typeof mediaUrl !== 'string') return '';
@@ -73,15 +73,12 @@ function cleanInputUrl(rawInput) {
 
   try {
     const parsed = new URL(url);
-
-    // Strip tracking parameters (?_r=1&...) from standard /video/ links
-    if (parsed.pathname.includes('/video/')) {
+    if (parsed.pathname.includes('/video/') || parsed.pathname.includes('/photo/')) {
       return `${parsed.origin}${parsed.pathname}`;
     }
-
     return url;
   } catch (e) {
-    if (url.includes('/video/') && url.includes('?')) {
+    if ((url.includes('/video/') || url.includes('/photo/')) && url.includes('?')) {
       return url.split('?')[0];
     }
     return url;
@@ -89,7 +86,7 @@ function cleanInputUrl(rawInput) {
 }
 
 async function resolveRedirectUrl(shortUrl) {
-  if (shortUrl.includes('/video/')) return shortUrl;
+  if (shortUrl.includes('/video/') || shortUrl.includes('/photo/')) return shortUrl;
 
   try {
     const res = await axios.get(shortUrl, {
@@ -99,7 +96,7 @@ async function resolveRedirectUrl(shortUrl) {
         'Accept-Language': 'en-US,en;q=0.9',
       },
       timeout: 6000,
-      maxRedirects: 5,
+      maxRedirects: 6,
       validateStatus: (status) => status >= 200 && status < 400,
     });
 
@@ -113,6 +110,7 @@ async function resolveRedirectUrl(shortUrl) {
 function extractNumericId(url) {
   const patterns = [
     /\/video\/(\d+)/,
+    /\/photo\/(\d+)/,
     /\/v\/(\d+)/,
     /item_id=(\d+)/,
     /aweme_id=(\d+)/,
@@ -129,7 +127,7 @@ function extractNumericId(url) {
 // EXTRACTION STRATEGIES
 // ==========================================
 
-// Strategy 1: TikWM Gateway
+// Strategy 1: TikWM Gateway (Handles TikTok Lite, Bot Mitigation, Audio & Photo Albums)
 async function fetchFromTikWm(targetUrl) {
   try {
     const response = await axios.post(
@@ -158,7 +156,20 @@ async function fetchFromTikWm(targetUrl) {
       const playUrl = ensureAbsoluteUrl(item.play);
       const hdPlayUrl = ensureAbsoluteUrl(item.hdplay);
       const wmPlayUrl = ensureAbsoluteUrl(item.wmplay);
-      const musicUrl = ensureAbsoluteUrl(item.music || item.music_info?.play);
+
+      // Bulletproof Audio Resolution: Prefer TikWM's direct proxy to avoid CDN 403 Forbidden
+      let musicUrl = '';
+      if (item.music_info && item.music_info.play) {
+        musicUrl = ensureAbsoluteUrl(item.music_info.play);
+      } else if (item.music) {
+        musicUrl = ensureAbsoluteUrl(item.music);
+      }
+
+      // If the audio URL is still pointing to expiring TikTok CDN domains, fallback to direct TikWM audio proxy
+      if (!musicUrl || musicUrl.includes('tiktokcdn.com')) {
+        musicUrl = `https://www.tikwm.com/video/music/${item.id}.mp3`;
+      }
+
       const avatarUrl = ensureAbsoluteUrl(item.author?.avatar);
       const coverUrl = ensureAbsoluteUrl(item.cover);
 
@@ -184,7 +195,7 @@ async function fetchFromTikWm(targetUrl) {
         status: 'success',
         data: {
           type: isImages ? 'images' : 'video',
-          id: item.id || '',
+          id: String(item.id || ''),
           desc: item.title || '',
           thumbnail: coverUrl,
           author: {
@@ -220,7 +231,14 @@ async function fetchFromTikWm(targetUrl) {
                 ]
               : [],
           },
-          images: isImages ? item.images.map((img) => ({ url: ensureAbsoluteUrl(img), width: 1080, height: 1920 })) : [],
+          images: isImages
+            ? item.images.map((img, idx) => ({
+                id: idx + 1,
+                url: ensureAbsoluteUrl(img),
+                width: 1080,
+                height: 1920,
+              }))
+            : [],
           music: {
             title: item.music_info?.title || 'Original Sound',
             author: item.music_info?.author || '',
@@ -232,7 +250,7 @@ async function fetchFromTikWm(targetUrl) {
       };
     }
   } catch (err) {
-    console.log('TikWM fallback failed:', err.message);
+    console.log('TikWM proxy fallback failed:', err.message);
   }
   return null;
 }
@@ -390,11 +408,13 @@ function formatItemStruct(itemStruct) {
     musicInfo.play_url?.uri ||
     '';
 
+  const rawImages = itemStruct.imagePost?.images || itemStruct.image_post_info?.images || [];
+
   return {
     status: 'success',
     data: {
       type: isImagePost ? 'images' : 'video',
-      id: itemStruct.aweme_id || itemStruct.id || '',
+      id: String(itemStruct.aweme_id || itemStruct.id || ''),
       desc: itemStruct.desc || '',
       thumbnail: ensureAbsoluteUrl(rawCover),
       author: {
@@ -424,10 +444,11 @@ function formatItemStruct(itemStruct) {
         withWatermark: withWatermark,
       },
       images: isImagePost
-        ? (itemStruct.imagePost?.images || itemStruct.image_post_info?.images || []).map((img) => ({
+        ? rawImages.map((img, idx) => ({
+            id: idx + 1,
             url: ensureAbsoluteUrl(img.url_list?.[0] || img.display_image?.url_list?.[0] || ''),
-            width: img.width || 1080,
-            height: img.height || 1920,
+            width: 1080,
+            height: 1920,
           }))
         : [],
       music: {
@@ -446,9 +467,11 @@ function formatItemStruct(itemStruct) {
 // ==========================================
 
 export default async function handler(req, res) {
+  // Edge CORS configuration
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, User-Agent');
+  res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -464,27 +487,26 @@ export default async function handler(req, res) {
       return res.status(400).json({ status: 'error', message: 'URL parameter is required.' });
     }
 
-    // Step 1: Clean and sanitize URL
     const cleaned = cleanInputUrl(rawUrl);
     if (!cleaned.includes('tiktok.com') && !cleaned.includes('douyin.com')) {
       return res.status(400).json({ status: 'error', message: 'Invalid URL. Must be a TikTok link.' });
     }
 
-    // Step 2: Resolve short links (vt.tiktok.com / vm.tiktok.com)
+    // Step 1: Follow redirects for short links (vt.tiktok.com / vm.tiktok.com)
     const resolvedUrl = await resolveRedirectUrl(cleaned);
     const numericId = extractNumericId(resolvedUrl) || extractNumericId(cleaned);
 
     let result = null;
 
-    // Strategy 1: TikWM proxy
+    // Strategy 1: TikWM Proxy (Fastest, handles audio proxy + image slide sets)
     result = await fetchFromTikWm(resolvedUrl);
 
-    // Strategy 2: Official aweme endpoint (via numeric ID)
+    // Strategy 2: Official Aweme Endpoint via numeric ID
     if (!result && numericId) {
       result = await fetchFromApi(numericId);
     }
 
-    // Strategy 3: Page rehydration
+    // Strategy 3: Web Page Hydration Parsing
     if (!result) {
       result = await fetchFromWebPage(resolvedUrl);
     }
@@ -503,5 +525,5 @@ export default async function handler(req, res) {
       message: error.message || 'Internal extraction failure.',
     });
   }
-    }
-        
+}
+  

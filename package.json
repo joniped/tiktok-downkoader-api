@@ -1,11 +1,13 @@
 {
   "name": "tiktok-downloader-api",
-  "version": "1.0.0",
-  "description": "Production-ready TikTok downloader API - no watermark, images, videos",
+  "version": "2.0.0",
+  "description": "Hardened TikTok downloader API supporting Web, TikTok Lite, short links, photo carousels, audio, Short Drama/playlists, and authorized session cookies",
   "type": "module",
   "scripts": {
+    "start": "node server.js",
     "dev": "vercel dev",
-    "deploy": "vercel --prod"
+    "deploy": "vercel --prod",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "axios": "^1.6.2",

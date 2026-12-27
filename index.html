@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Downloader API — Live Tester, Guide & Reference</title>
+  <meta name="description" content="Interactive documentation and live client for tiktok-downkoader-api. Supports TikTok Web, TikTok Lite, short links, photo carousels, MP3 audio, Short Drama/playlists, and authorized session cookies." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Cpath d='M16 7v13m-5-5 5 5 5-5M8 25h16' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F6F3;
+      --surface: #FFFFFF;
+      --sunken: #EFEEE9;
+      --border: #E2E1DC;
+      --border-strong: #CECCC4;
+      --ink: #141413;
+      --ink-secondary: #52514C;
+      --ink-muted: #76746E;
+      --accent: #0C6E7C;
+      --accent-hover: #095661;
+      --accent-soft: #E9F3F5;
+      --danger: #BE2549;
+      --danger-soft: #FCEEF2;
+      --success: #167954;
+      --success-soft: #E9F6F0;
+      --warn: #955D0F;
+      --warn-soft: #FDF4E5;
+      --code-bg: #15171C;
+      --code-surface: #1E2128;
+      --code-border: #2B2F3A;
+      --code-ink: #E8EBF0;
+      --code-muted: #8E96A4;
+      --tok-key: #7DD3FC;
+      --tok-str: #86EFAC;
+      --tok-num: #FCD34D;
+      --tok-kw: #F49BB4;
+      --tok-com: #6B7280;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.04);
+      --shadow-md: 0 8px 24px rgba(20, 20, 19, 0.06), 0 1px 3px rgba(20, 20, 19, 0.04);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --max-w: 1080px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    code, pre {
+      font-family: var(--font-mono);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 246, 243, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 62px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      text-decoration: none;
+      min-width: 0;
+    }
+    .brand > span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--ink-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .status-chip.online {
+      color: var(--success);
+      border-color: rgba(22, 121, 84, 0.25);
+      background: var(--success-soft);
+    }
+    .status-chip.online .status-dot {
+      background: var(--success);
+    }
+    .status-chip.offline {
+      color: var(--danger);
+      border-color: rgba(190, 37, 73, 0.25);
+      background: var(--danger-soft);
+    }
+    .status-chip.offline .status-dot {
+      background: var(--danger);
+    }
+
+    /* Hero & Tool Section */
+    .hero {
+      padding: 48px 0 36px;
+    }
+
+    .hero-head {
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4.2vw, 2.9rem);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .file-warning {
+      display: none;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--warn-soft);
+      border: 1px solid rgba(149, 93, 15, 0.22);
+      color: var(--warn);
+      font-size: 13.5px;
+    }
+    .file-warning.visible {
+      display: block;
+    }
+
+    /* Primary Workbench Surface */
+    .workbench {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 22px;
+    }
+
+    .url-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .input-shell {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .input-shell:focus-within {
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .url-input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      padding: 13px 14px;
+      font-size: 14.5px;
+      color: var(--ink);
+      outline: none;
+    }
+    .url-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .input-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding-right: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .icon-btn:hover {
+      background: var(--sunken);
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 22px;
+      min-height: 48px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover {
+      background: var(--sunken);
+      border-color: var(--ink-muted);
+      text-decoration: none;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-download:hover {
+      background: var(--accent-hover);
+      text-decoration: none;
+    }
+    .btn-download.muted {
+      background: var(--ink);
+    }
+    .btn-download.muted:hover {
+      background: #2C2C2A;
+    }
+
+    .sample-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin-top: 14px;
+    }
+
+    .sample-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sample-label {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-right: 4px;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: var(--sunken);
+    }
+
+    .options-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    .options-toggle:hover {
+      background: var(--accent-soft);
+    }
+    .options-toggle svg {
+      transition: transform 0.2s ease;
+    }
+    .options-toggle[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .options-drawer {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .options-drawer.open {
+      display: block;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+    .field.span-2 {
+      grid-column: span 2;
+    }
+    .field.span-3 {
+      grid-column: span 3;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .control {
+      width: 100%;
+      min-width: 0;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+    .control:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .cookie-wrap {
+      display: flex;
+      gap: 6px;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 39px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .checkbox-row input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Result / Alert Area */
+    .result-area {
+      margin-top: 20px;
+      display: none;
+    }
+    .result-area.visible {
+      display: block;
+    }
+
+    .alert {
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .alert-error {
+      background: var(--danger-soft);
+      border-color: rgba(190, 37, 73, 0.25);
+      color: #7D1730;
+    }
+    .alert-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .badge-danger {
+      background: rgba(190, 37, 73, 0.12);
+      color: var(--danger);
+    }
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge-success {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .badge-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+    .badge-neutral {
+      background: var(--sunken);
+      color: var(--ink-secondary);
+    }
+
+    .alert-hint {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-top: 16px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .media-col {
+      background: #111317;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+      max-height: 480px;
+      position: relative;
+    }
+    .media-col video,
+    .media-col img.cover-img {
+      width: 100%;
+      height: 100%;
+      max-height: 480px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .media-placeholder {
+      color: #8E96A4;
+      font-size: 13px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .info-col {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .author-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .author-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--sunken);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .author-name {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .author-handle {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    .result-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+      padding: 10px 14px;
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .stat-val {
+      font-weight: 700;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+    }
+    .stat-label {
+      color: var(--ink-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .downloads-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .downloads-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .download-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .audio-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .audio-bar audio {
+      width: 100%;
+      height: 36px;
+    }
+    .audio-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+      padding: 18px 22px;
+      border-top: 1px solid var(--border);
+    }
+    .photo-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .photo-tile img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--sunken);
+    }
+
+    .episodes-section {
+      padding: 18px 22px;
+      border-top: 1px solid var(--border);
+    }
+    .episodes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .episode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .episode-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .ep-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .ep-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .ep-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .meta-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 22px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .json-drawer {
+      display: none;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-top: 1px solid var(--code-border);
+      padding: 16px 20px;
+      overflow-x: auto;
+      max-height: 380px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .json-drawer.open {
+      display: block;
+    }
+
+    .history-bar {
+      display: none;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .history-bar.visible {
+      display: flex;
+    }
+
+    /* Sections */
+    .section {
+      padding: 52px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 15px;
+    }
+
+    /* Pipeline Steps */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .stage-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .stage h3 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .stage p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    /* Scope / Privacy 3-col */
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .scope-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .scope-card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .scope-card p {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+    .scope-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+    th {
+      padding: 11px 16px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink-secondary);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    td code {
+      display: inline-block;
+      max-width: 100%;
+      margin: 2px 0;
+      font-size: 12.5px;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* Reference Tabs & Dark Code Console */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .tab-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .method-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tab-btn.active .method-pill {
+      background: rgba(255, 255, 255, 0.16);
+      color: #7DD3FC;
+    }
+    .method-pill.post {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .tab-btn.active .method-pill.post {
+      background: rgba(134, 239, 172, 0.18);
+      color: #86EFAC;
+    }
+
+    .endpoint-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .endpoint-layout > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .endpoint-desc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .endpoint-path {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .endpoint-desc p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .console-card {
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      color: var(--code-ink);
+      max-width: 100%;
+      min-width: 0;
+    }
+    .console-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--code-surface);
+      border-bottom: 1px solid var(--code-border);
+      flex-wrap: wrap;
+    }
+    .console-tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .console-tab {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--code-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .console-tab:hover {
+      color: var(--code-ink);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .console-tab.active {
+      background: rgba(125, 211, 252, 0.14);
+      color: #FFFFFF;
+    }
+    .copy-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--code-border);
+      background: transparent;
+      color: var(--code-ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .console-pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      max-width: 100%;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--code-ink);
+    }
+
+    .schema-wrap {
+      margin-top: 22px;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+    .footer-links a {
+      color: var(--ink-secondary);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .pipeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .scope-grid,
+      .endpoint-layout {
+        grid-template-columns: 1fr;
+      }
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+      .media-col {
+        max-height: 400px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+      .header-inner {
+        gap: 10px;
+      }
+      .brand {
+        font-size: 13.5px;
+        gap: 8px;
+      }
+      .status-chip {
+        padding: 4px 8px;
+        font-size: 11px;
+        gap: 5px;
+        flex-shrink: 0;
+      }
+      .container {
+        padding: 0 16px;
+      }
+      .hero {
+        padding: 32px 0 24px;
+      }
+      .workbench {
+        padding: 16px;
+      }
+      .url-row {
+        flex-direction: column;
+      }
+      .btn-primary {
+        width: 100%;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .field.span-2,
+      .field.span-3 {
+        grid-column: span 1;
+      }
+      .pipeline {
+        grid-template-columns: 1fr;
+      }
+      .info-col {
+        padding: 16px;
+      }
+      th, td {
+        padding: 10px 12px;
+      }
+      .episode-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .ep-title {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#try-it">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12"/>
+            <path d="m7 10 5 5 5-5"/>
+            <path d="M5 20h14"/>
+          </svg>
+        </span>
+        <span>tiktok-downkoader-api</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#try-it">Try It</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#supported-links">Supported Links</a>
+        <a href="#api-reference">API Reference</a>
+      </nav>
+      <div id="api-status-chip" class="status-chip" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="api-status-text">Checking API…</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Live Client -->
+    <section id="try-it" class="hero">
+      <div class="container">
+        <div class="hero-head">
+          <h1>TikTok Downloader API</h1>
+          <p class="hero-subtitle">
+            Extract HD watermark-free videos, photo slideshows, MP3 audio, and public Short Drama or playlist metadata from TikTok Web, TikTok Lite, and share links — with optional cookie-isolated support for videos your own account is authorized to view.
+          </p>
+        </div>
+
+        <div id="file-origin-warning" class="file-warning" role="alert">
+          <strong>Opened directly from disk (<code>file://</code>).</strong> Open Options below and set <strong>API Base URL</strong> to your running server (for example <code>http://localhost:3000</code> or your deployed Vercel URL) to test live requests.
+        </div>
+
+        <div class="workbench">
+          <form id="extractor-form" novalidate>
+            <div class="url-row">
+              <div class="input-shell">
+                <input
+                  id="url-input"
+                  class="url-input"
+                  type="text"
+                  inputmode="url"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-label="TikTok URL or video ID"
+                  placeholder="Paste a TikTok Web, TikTok Lite (vm/vt/lite/t), Short Drama, playlist URL, or video ID…"
+                />
+                <div class="input-actions">
+                  <button type="button" id="paste-btn" class="icon-btn" title="Paste from clipboard">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2"/>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    Paste
+                  </button>
+                  <button type="button" id="clear-btn" class="icon-btn" title="Clear input" aria-label="Clear URL input">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <button type="submit" id="extract-btn" class="btn-primary">
+                <span id="extract-btn-label">Extract Media</span>
+              </button>
+            </div>
+
+            <div class="sample-row">
+              <div class="sample-chips">
+                <span class="sample-label">Format examples:</span>
+                <button type="button" class="chip" data-sample="https://www.tiktok.com/@tiktok/video/7106594312292453675">Web Video</button>
+                <button type="button" class="chip" data-sample="https://www.tiktok.com/@creator/photo/7398765432101234567">Photo Post</button>
+                <button type="button" class="chip" data-sample="https://vt.tiktok.com/ZSexample/">TikTok Lite / Short</button>
+                <button type="button" class="chip" data-sample="https://www.tiktok.com/shortdrama/episode/7675706520839033876/1">Short Drama</button>
+                <button type="button" class="chip" data-sample="https://www.tiktok.com/@creator/playlist/Series-7398765432101234567">Playlist</button>
+              </div>
+              <button type="button" id="options-toggle" class="options-toggle" aria-expanded="false" aria-controls="options-drawer">
+                Request Options
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+            </div>
+
+            <div id="options-drawer" class="options-drawer">
+              <div class="options-grid">
+                <div class="field">
+                  <label for="type-select">Response Filter (<code>type</code>)</label>
+                  <select id="type-select" class="control">
+                    <option value="auto">auto (Detect media type)</option>
+                    <option value="video">video (Require video stream)</option>
+                    <option value="audio">audio (Require MP3/audio)</option>
+                    <option value="images">images (Require photo carousel)</option>
+                    <option value="drama">drama (Series / episode metadata)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="hd-toggle">Quality Preference</label>
+                  <label class="checkbox-row" for="hd-toggle">
+                    <input type="checkbox" id="hd-toggle" checked />
+                    Request HD stream when available
+                  </label>
+                </div>
+
+                <div class="field">
+                  <label for="api-base-input">API Base URL</label>
+                  <input id="api-base-input" class="control" type="url" spellcheck="false" placeholder="https://your-api.vercel.app" />
+                </div>
+
+                <div class="field span-3">
+                  <label for="cookie-input">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="11" width="18" height="11" rx="2"/>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                    Optional TikTok Session Cookie (for your own authorized private videos only)
+                  </label>
+                  <div class="cookie-wrap">
+                    <input
+                      id="cookie-input"
+                      class="control"
+                      type="password"
+                      autocomplete="off"
+                      spellcheck="false"
+                      placeholder="sessionid=...; ttwid=... (or bare sessionid token)"
+                    />
+                    <button type="button" id="toggle-cookie-btn" class="btn-secondary">Show</button>
+                  </div>
+                  <span class="field-hint">
+                    When provided, this page sends a <code>POST</code> request to <code>/api/download</code> with the cookie in the JSON body. The API never sends your cookie to third-party proxies like TikWM, never logs it, never saves it in <code>localStorage</code>, and sets <code>Cache-Control: private, no-store</code>. Only works for private/friends-only videos your own account has permission to view.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <div id="result-area" class="result-area" aria-live="polite"></div>
+
+          <div id="history-bar" class="history-bar">
+            <span class="sample-label">Session history:</span>
+            <div id="history-chips" class="sample-chips"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>How the API Works</h2>
+          <p class="section-sub">
+            Every request runs through a five-stage pipeline engineered for URL diversity, resilience, and strict SSRF and credential isolation.
+          </p>
+        </div>
+
+        <div class="pipeline" role="list" aria-label="Extraction pipeline">
+          <div class="stage" role="listitem">
+            <span class="stage-num">01</span>
+            <h3>Sanitize &amp; Guard</h3>
+            <p>Pulls the first URL from noisy share captions (or bare numeric IDs) and enforces a strict TikTok/Douyin hostname allowlist to block SSRF.</p>
+          </div>
+          <div class="stage" role="listitem">
+            <span class="stage-num">02</span>
+            <h3>Resolve Redirects</h3>
+            <p>Follows TikTok Lite, <code>vm</code>, <code>vt</code>, and <code>/t/</code> hops manually, validating every hop plus app deep-links and HTML canonical tags.</p>
+          </div>
+          <div class="stage" role="listitem">
+            <span class="stage-num">03</span>
+            <h3>Route by Auth &amp; Kind</h3>
+            <p>Public links cascade through TikWM, web hydration, Aweme feed, and oEmbed. Cookie requests go straight to official TikTok hosts only.</p>
+          </div>
+          <div class="stage" role="listitem">
+            <span class="stage-num">04</span>
+            <h3>Normalize Payload</h3>
+            <p>Merges camelCase and snake_case schemas, converts relative paths to HTTPS, fixes second/ms duration mismatches, and ranks HD qualities.</p>
+          </div>
+          <div class="stage" role="listitem">
+            <span class="stage-num">05</span>
+            <h3>Return or Stream</h3>
+            <p>Returns structured JSON with diagnostics. Downloads route through <code>/api/proxy</code> with allowlisted CDN checks and safe filenames.</p>
+          </div>
+        </div>
+
+        <div class="scope-grid">
+          <div class="scope-card">
+            <h3>Public Media</h3>
+            <p>Works with zero authentication across standard browser and mobile app share links.</p>
+            <ul class="scope-list">
+              <li>HD &amp; normal no-watermark MP4 streams</li>
+              <li>Original MP3 audio extraction</li>
+              <li>Multi-slide photo mode carousels</li>
+              <li>Subtitles / captions when exposed by TikTok</li>
+            </ul>
+          </div>
+          <div class="scope-card">
+            <h3>Authorized Private Videos</h3>
+            <p>Access controls are never bypassed. Private or friends-only posts require your own valid account cookie.</p>
+            <ul class="scope-list">
+              <li>Send via <code>POST</code> body or <code>X-TikTok-Cookie</code> header</li>
+              <li>Query-string cookies are rejected (<code>400</code>)</li>
+              <li>Forwarded strictly to official <code>*.tiktok.com</code> / <code>*.tiktokv.com</code></li>
+              <li>Responses forced to <code>private, no-store</code></li>
+            </ul>
+          </div>
+          <div class="scope-card">
+            <h3>Short Drama &amp; Honest Limits</h3>
+            <p>Parses public <code>/shortdrama/episode/</code>, series, playlist, and collection pages from hydration JSON.</p>
+            <ul class="scope-list">
+              <li>Returns series info &amp; free episode lists when public</li>
+              <li>Follows canonical episode video IDs automatically</li>
+              <li>Reports <code>PAID_OR_APP_ONLY_DRAMA</code> without bypassing paywalls</li>
+              <li>Stops cleanly on CAPTCHA checks (<code>CHALLENGE_DETECTED</code>)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported URL Formats -->
+    <section id="supported-links" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Supported URL Formats</h2>
+          <p class="section-sub">
+            Paste plain links, copied mobile share messages containing extra text, or raw numeric post IDs.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Source / Type</th>
+                <th>Example Format</th>
+                <th>Extraction Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>TikTok Web Video</strong></td>
+                <td><code>https://www.tiktok.com/@user/video/7398765432101234567</code></td>
+                <td>Full HD, SD, watermarked MP4, audio, captions, and stats.</td>
+              </tr>
+              <tr>
+                <td><strong>Photo Slideshow</strong></td>
+                <td><code>https://www.tiktok.com/@user/photo/7398765432101234567</code></td>
+                <td>Returns ordered <code>images[]</code> array plus slideshow audio.</td>
+              </tr>
+              <tr>
+                <td><strong>TikTok Lite &amp; Short Links</strong></td>
+                <td><code>https://vm.tiktok.com/ZM.../</code><br /><code>https://vt.tiktok.com/ZS.../</code><br /><code>https://lite.tiktok.com/...</code><br /><code>https://www.tiktok.com/t/ZP.../</code></td>
+                <td>Hop-by-hop redirect resolution including <code>snssdk1233://</code> deep links and HTML canonical fallbacks.</td>
+              </tr>
+              <tr>
+                <td><strong>Mobile / Embed / Raw ID</strong></td>
+                <td><code>https://m.tiktok.com/v/7398765432101234567.html</code><br /><code>7398765432101234567</code></td>
+                <td>Automatically normalized to canonical <code>www.tiktok.com</code> format.</td>
+              </tr>
+              <tr>
+                <td><strong>Short Drama Episode</strong></td>
+                <td><code>https://www.tiktok.com/shortdrama/episode/{seriesId}/{ep}</code></td>
+                <td>Extracts free episode streams and series metadata; locked/in-app episodes return structured <code>403</code>/<code>422</code> with <code>partialData</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Series / Playlist / Collection</strong></td>
+                <td><code>https://www.tiktok.com/@user/playlist/Name-{id}</code><br /><code>https://www.tiktok.com/@user/collection/Name-{id}</code></td>
+                <td>Returns series overview and <code>episodes[]</code> catalog for public items.</td>
+              </tr>
+              <tr>
+                <td><strong>Douyin Posts</strong></td>
+                <td><code>https://v.douyin.com/.../</code><br /><code>https://www.douyin.com/video/{id}</code></td>
+                <td>Supported via public gateway resolution and hydration fallback.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- API Reference -->
+    <section id="api-reference" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>API Reference &amp; Usage Examples</h2>
+          <p class="section-sub">
+            Code snippets update live using the API Base URL and link currently entered in the tester above.
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="API endpoints">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-endpoint="get-download">
+            <span class="method-pill">GET</span> /api/download
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-endpoint="post-download">
+            <span class="method-pill post">POST</span> /api/download
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-endpoint="get-proxy">
+            <span class="method-pill">GET</span> /api/proxy
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-endpoint="get-health">
+            <span class="method-pill">GET</span> /api/health
+          </button>
+        </div>
+
+        <div class="endpoint-layout">
+          <div>
+            <div class="endpoint-desc">
+              <div class="endpoint-path" id="ep-path"></div>
+              <p id="ep-summary"></p>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Parameter</th>
+                    <th>In</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody id="ep-params-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="console-card">
+            <div class="console-head">
+              <div class="console-tabs" role="tablist" aria-label="Code languages">
+                <button type="button" class="console-tab active" data-lang="curl">cURL</button>
+                <button type="button" class="console-tab" data-lang="fetch">JavaScript</button>
+                <button type="button" class="console-tab" data-lang="axios">Node (axios)</button>
+                <button type="button" class="console-tab" data-lang="python">Python</button>
+              </div>
+              <button type="button" id="copy-snippet-btn" class="copy-btn">Copy</button>
+            </div>
+            <pre class="console-pre"><code id="code-snippet"></code></pre>
+          </div>
+        </div>
+
+        <div class="schema-wrap">
+          <div class="console-card">
+            <div class="console-head">
+              <div class="console-tabs" role="tablist" aria-label="Response schema examples">
+                <button type="button" class="console-tab active" data-schema="video">Video Success (200)</button>
+                <button type="button" class="console-tab" data-schema="images">Photo Carousel (200)</button>
+                <button type="button" class="console-tab" data-schema="drama">Drama / Playlist (200)</button>
+                <button type="button" class="console-tab" data-schema="error">Private / Error (403)</button>
+              </div>
+              <button type="button" id="copy-schema-btn" class="copy-btn">Copy JSON</button>
+            </div>
+            <pre class="console-pre"><code id="schema-preview"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>tiktok-downkoader-api</strong> v2.0.0 · by joniped tech · Apache-2.0 License
+      </div>
+      <div class="footer-links">
+        <a href="#try-it">Tester</a>
+        <a href="#how-it-works">Pipeline</a>
+        <a href="#api-reference">Docs</a>
+        <a href="/api/health" target="_blank" rel="noopener noreferrer">Health JSON</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+
+      const urlInput = $('url-input');
+      const typeSelect = $('type-select');
+      const hdToggle = $('hd-toggle');
+      const cookieInput = $('cookie-input');
+      const apiBaseInput = $('api-base-input');
+      const form = $('extractor-form');
+      const extractBtn = $('extract-btn');
+      const extractBtnLabel = $('extract-btn-label');
+      const resultArea = $('result-area');
+      const optionsToggle = $('options-toggle');
+      const optionsDrawer = $('options-drawer');
+      const fileWarning = $('file-origin-warning');
+      const statusChip = $('api-status-chip');
+      const statusText = $('api-status-text');
+      const historyBar = $('history-bar');
+      const historyChips = $('history-chips');
+
+      const isFileOrigin = window.location.protocol === 'file:';
+      const defaultOrigin = isFileOrigin ? 'http://localhost:3000' : window.location.origin;
+      apiBaseInput.value = defaultOrigin;
+      if (isFileOrigin) {
+        fileWarning.classList.add('visible');
+      }
+
+      const state = {
+        endpoint: 'get-download',
+        lang: 'curl',
+        schema: 'video',
+        history: [],
+        lastJson: null,
+      };
+
+      const ENDPOINTS = {
+        'get-download': {
+          method: 'GET',
+          path: '/api/download',
+          summary: 'Extracts public videos, photo slideshows, MP3 audio, Short Drama episodes, or playlist metadata. Public GET responses are edge-cached for 60s. Never send cookies in query strings.',
+          params: [
+            { name: 'url', in: 'query', type: 'string (req)', desc: 'TikTok Web, Lite, short link, Short Drama, playlist, collection URL, share text, or numeric ID.' },
+            { name: 'type', in: 'query', type: 'enum', desc: 'auto (default), video, audio, images, or drama.' },
+            { name: 'hd', in: 'query', type: 'boolean', desc: 'true (default) requests HD streams when offered.' },
+            { name: 'X-TikTok-Cookie', in: 'header', type: 'string', desc: 'Optional user session cookie for videos your own account can view. Forces private, no-store.' },
+          ],
+        },
+        'post-download': {
+          method: 'POST',
+          path: '/api/download',
+          summary: 'Recommended when sending optional TikTok session cookies or calling from apps that prefer JSON bodies. POST responses are never cached.',
+          params: [
+            { name: 'url', in: 'body', type: 'string (req)', desc: 'Any supported TikTok or Douyin URL, share caption, or raw video ID.' },
+            { name: 'cookie', in: 'body', type: 'string', desc: 'Optional Cookie header (sessionid=...; ttwid=...) or bare sessionid. Sent only to official TikTok hosts.' },
+            { name: 'type', in: 'body', type: 'enum', desc: 'Optional filter: auto, video, audio, images, or drama.' },
+            { name: 'hd', in: 'body', type: 'boolean', desc: 'Optional flag to request HD quality (default: true).' },
+          ],
+        },
+        'get-proxy': {
+          method: 'GET',
+          path: '/api/proxy',
+          summary: 'Allowlisted streaming download proxy that adds Content-Disposition: attachment and safe filenames so browser download buttons save files directly instead of opening a tab.',
+          params: [
+            { name: 'url', in: 'query', type: 'string (req)', desc: 'HTTPS media URL from an allowlisted TikTok/TikWM CDN host (max 50 MB default).' },
+            { name: 'filename', in: 'query', type: 'string', desc: 'Desired download filename (sanitized server-side).' },
+            { name: 'inline', in: 'query', type: 'boolean', desc: 'Set to 1 to stream inline instead of forcing attachment download.' },
+          ],
+        },
+        'get-health': {
+          method: 'GET',
+          path: '/api/health',
+          summary: 'Returns service health, version, uptime, supported capabilities, whether a server-side TIKTOK_COOKIE is configured (without exposing it), and active rate limits.',
+          params: [
+            { name: '—', in: 'none', type: '—', desc: 'No parameters required.' },
+          ],
+        },
+      };
+
+      const SCHEMA_EXAMPLES = {
+        video: {
+          status: 'success',
+          data: {
+            type: 'video',
+            id: '7398765432101234567',
+            desc: 'Sample TikTok caption',
+            thumbnail: 'https://www.tikwm.com/video/cover/7398765432101234567.webp',
+            author: { name: 'Creator', username: 'creator', avatar: 'https://www.tikwm.com/avatar.webp', verified: true },
+            statistics: { likes: '12.4k', comments: '412', shares: '1.8k', views: '245.1k', bookmarks: '930', downloads: '310', likesRaw: 12400, commentsRaw: 412, sharesRaw: 1800, viewsRaw: 245100, bookmarksRaw: 930, downloadsRaw: 310 },
+            duration: 28,
+            durationFormatted: '0:28',
+            region: 'Nigeria',
+            createdAt: '2026-10-12T14:20:00.000Z',
+            privacy: { isPrivate: false, isFriendsOnly: false, isPaid: false },
+            video: {
+              hd: 'https://www.tikwm.com/video/media/hdplay/7398765432101234567.mp4',
+              noWatermark: [
+                { url: 'https://www.tikwm.com/video/media/hdplay/7398765432101234567.mp4', quality: 'HD', size: '5.42 MB', sizeBytes: 5683281 },
+                { url: 'https://www.tikwm.com/video/media/play/7398765432101234567.mp4', quality: 'Normal', size: '2.18 MB', sizeBytes: 2285895 },
+              ],
+              withWatermark: [],
+            },
+            images: [],
+            subtitles: [],
+            music: { title: 'Original Sound', author: 'Creator', cover: 'https://www.tikwm.com/cover.webp', url: 'https://www.tikwm.com/video/music/7398765432101234567.mp3', duration: 28 },
+          },
+          meta: {
+            source: 'tikwm',
+            platform: 'tiktok-lite',
+            contentKind: 'video',
+            resolvedUrl: 'https://www.tiktok.com/@creator/video/7398765432101234567',
+            redirectsFollowed: 1,
+            authenticated: false,
+            fallbackChain: ['tikwm'],
+            responseTimeMs: 412,
+          },
+        },
+        images: {
+          status: 'success',
+          data: {
+            type: 'images',
+            id: '7398765432101234568',
+            desc: 'Photo mode carousel example',
+            images: [
+              { id: 1, url: 'https://www.tikwm.com/photo/slide-1.jpg', width: 1080, height: 1920 },
+              { id: 2, url: 'https://www.tikwm.com/photo/slide-2.jpg', width: 1080, height: 1920 },
+            ],
+            music: { title: 'Soundtrack', url: 'https://www.tikwm.com/video/music/7398765432101234568.mp3', duration: 15 },
+          },
+          meta: { source: 'tikwm', platform: 'tiktok-web', contentKind: 'photo', authenticated: false, responseTimeMs: 360 },
+        },
+        drama: {
+          status: 'success',
+          data: {
+            type: 'drama',
+            id: '7675706520839033876',
+            title: 'Public Mini-Series Title',
+            series: { id: '7675706520839033876', title: 'Public Mini-Series Title', episodeCount: 12, isPaid: false },
+            episodes: [
+              { id: '7675708755559959821', episodeNumber: 1, title: 'Episode 1', url: 'https://www.tiktok.com/shortdrama/episode/7675706520839033876/1', duration: 92, durationFormatted: '1:32', isLocked: false, isFree: true },
+              { id: '7675708755559959822', episodeNumber: 2, title: 'Episode 2', url: 'https://www.tiktok.com/shortdrama/episode/7675706520839033876/2', duration: 88, durationFormatted: '1:28', isLocked: true, isFree: false },
+            ],
+          },
+          meta: { source: 'web', platform: 'tiktok-shortdrama', contentKind: 'shortdrama_series', authenticated: false, responseTimeMs: 685 },
+        },
+        error: {
+          status: 'error',
+          code: 'PRIVATE_OR_RESTRICTED',
+          message: 'This video is private or restricted to specific viewers.',
+          hint: 'Private videos cannot be downloaded without authorization. If this is your own video or shared with your account, provide your own TikTok session cookie via POST body or X-TikTok-Cookie header.',
+        },
+      };
+
+      // Safe helpers (zero raw HTML injection)
+      function safeHttpUrl(raw) {
+        if (!raw || typeof raw !== 'string') return '';
+        try {
+          const parsed = new URL(raw);
+          return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '';
+        } catch {
+          return '';
+        }
+      }
+
+      function getApiBase() {
+        const val = apiBaseInput.value.trim().replace(/\/+$/, '');
+        return safeHttpUrl(val) ? val.replace(/\/+$/, '') : defaultOrigin;
+      }
+
+      function buildProxyUrl(mediaUrl, filename) {
+        const params = new URLSearchParams({ url: mediaUrl, filename: filename || 'tiktok-media' });
+        return `${getApiBase()}/api/proxy?${params.toString()}`;
+      }
+
+      function el(tag, attrs = {}, children = []) {
+        const node = document.createElement(tag);
+        for (const [key, val] of Object.entries(attrs)) {
+          if (val === null || val === undefined || val === false) continue;
+          if (key === 'className') node.className = val;
+          else if (key === 'text') node.textContent = String(val);
+          else if (key.startsWith('on') && typeof val === 'function') node.addEventListener(key.slice(2), val);
+          else node.setAttribute(key, val === true ? '' : String(val));
+        }
+        const list = Array.isArray(children) ? children : [children];
+        for (const child of list) {
+          if (child === null || child === undefined || child === false) continue;
+          node.appendChild(typeof child === 'string' ? document.createTextNode(child) : child);
+        }
+        return node;
+      }
+
+      async function copyText(text, btn, defaultLabel) {
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = defaultLabel; }, 1400);
+        } catch {
+          btn.textContent = 'Select & Copy';
+          setTimeout(() => { btn.textContent = defaultLabel; }, 1800);
+        }
+      }
+
+      // Live Health Check
+      async function checkHealth() {
+        const base = getApiBase();
+        statusChip.className = 'status-chip';
+        statusText.textContent = 'Checking API…';
+        try {
+          const res = await fetch(`${base}/api/health`, { method: 'GET' });
+          if (!res.ok) throw new Error('bad status');
+          const data = await res.json();
+          if (data.status === 'ok') {
+            statusChip.className = 'status-chip online';
+            statusText.textContent = `API Online · v${data.version || '2.0'}`;
+            return;
+          }
+          throw new Error('not ok');
+        } catch {
+          statusChip.className = 'status-chip offline';
+          statusText.textContent = 'API Unreachable';
+        }
+      }
+
+      // Render API Reference & Dynamic Snippets
+      function renderEndpointDocs() {
+        const ep = ENDPOINTS[state.endpoint];
+        const epPath = $('ep-path');
+        epPath.innerHTML = '';
+        epPath.appendChild(el('span', { className: `badge ${ep.method === 'POST' ? 'badge-success' : 'badge-accent'}`, text: ep.method }));
+        epPath.appendChild(document.createTextNode(ep.path));
+        $('ep-summary').textContent = ep.summary;
+
+        const tbody = $('ep-params-body');
+        tbody.innerHTML = '';
+        for (const p of ep.params) {
+          tbody.appendChild(
+            el('tr', {}, [
+              el('td', {}, el('code', { text: p.name })),
+              el('td', { text: p.in }),
+              el('td', { text: p.type }),
+              el('td', { text: p.desc }),
+            ])
+          );
+        }
+
+        renderCodeSnippet();
+      }
+
+      function renderCodeSnippet() {
+        const base = getApiBase();
+        const sampleUrl = urlInput.value.trim() || 'https://www.tiktok.com/@tiktok/video/7106594312292453675';
+        const encUrl = encodeURIComponent(sampleUrl);
+        let code = '';
+
+        if (state.endpoint === 'get-health') {
+          if (state.lang === 'curl') code = `curl -s "${base}/api/health"`;
+          else if (state.lang === 'fetch') code = `const res = await fetch("${base}/api/health");\nconst health = await res.json();\nconsole.log(health);`;
+          else if (state.lang === 'axios') code = `import axios from "axios";\n\nconst { data } = await axios.get("${base}/api/health");\nconsole.log(data);`;
+          else code = `import requests\n\nr = requests.get("${base}/api/health", timeout=15)\nprint(r.json())`;
+        } else if (state.endpoint === 'get-proxy') {
+          const mediaSample = 'https://www.tikwm.com/video/media/hdplay/7106594312292453675.mp4';
+          const encMedia = encodeURIComponent(mediaSample);
+          if (state.lang === 'curl') code = `curl -L "${base}/api/proxy?url=${encMedia}&filename=clip.mp4" -o clip.mp4`;
+          else if (state.lang === 'fetch') code = `const downloadUrl = "${base}/api/proxy?" + new URLSearchParams({\n  url: "${mediaSample}",\n  filename: "clip.mp4",\n});\nwindow.location.href = downloadUrl;`;
+          else if (state.lang === 'axios') code = `import axios from "axios";\nimport fs from "node:fs";\n\nconst res = await axios.get("${base}/api/proxy", {\n  params: { url: "${mediaSample}", filename: "clip.mp4" },\n  responseType: "stream",\n});\nres.data.pipe(fs.createWriteStream("clip.mp4"));`;
+          else code = `import requests\n\nwith requests.get(\n    "${base}/api/proxy",\n    params={"url": "${mediaSample}", "filename": "clip.mp4"},\n    stream=True,\n) as r:\n    r.raise_for_status()\n    with open("clip.mp4", "wb") as f:\n        for chunk in r.iter_content(8192):\n            f.write(chunk)`;
+        } else if (state.endpoint === 'post-download') {
+          if (state.lang === 'curl') {
+            code = `curl -X POST "${base}/api/download" \\\n  -H "Content-Type: application/json" \\\n  -d '{\n    "url": "${sampleUrl}",\n    "type": "auto",\n    "hd": true,\n    "cookie": "OPTIONAL_SESSIONID_FOR_YOUR_OWN_PRIVATE_VIDEO"\n  }'`;
+          } else if (state.lang === 'fetch') {
+            code = `const res = await fetch("${base}/api/download", {\n  method: "POST",\n  headers: { "Content-Type": "application/json" },\n  body: JSON.stringify({\n    url: "${sampleUrl}",\n    type: "auto",\n    hd: true,\n    // Optional: your own session cookie for private videos you can view\n    // cookie: "sessionid=..."\n  }),\n});\nconst data = await res.json();\nconsole.log(data);`;
+          } else if (state.lang === 'axios') {
+            code = `import axios from "axios";\n\nconst { data } = await axios.post("${base}/api/download", {\n  url: "${sampleUrl}",\n  type: "auto",\n  hd: true,\n  // Optional cookie header alternative:\n  // }, { headers: { "X-TikTok-Cookie": process.env.TIKTOK_COOKIE }\n});\nconsole.log(data);`;
+          } else {
+            code = `import requests\n\nresp = requests.post(\n    "${base}/api/download",\n    json={\n        "url": "${sampleUrl}",\n        "type": "auto",\n        "hd": True,\n        # Optional: "cookie": "sessionid=..."\n    },\n    timeout=25,\n)\nprint(resp.json())`;
+          }
+        } else {
+          if (state.lang === 'curl') code = `curl -s "${base}/api/download?url=${encUrl}&hd=true"`;
+          else if (state.lang === 'fetch') code = `const endpoint = "${base}/api/download?url=" + encodeURIComponent("${sampleUrl}");\nconst res = await fetch(endpoint);\nconst data = await res.json();\nconsole.log(data);`;
+          else if (state.lang === 'axios') code = `import axios from "axios";\n\nconst { data } = await axios.get("${base}/api/download", {\n  params: { url: "${sampleUrl}", hd: true },\n});\nconsole.log(data);`;
+          else code = `import requests\n\nresp = requests.get(\n    "${base}/api/download",\n    params={"url": "${sampleUrl}", "hd": "true"},\n    timeout=25,\n)\nprint(resp.json())`;
+        }
+
+        $('code-snippet').textContent = code;
+      }
+
+      function renderSchema() {
+        $('schema-preview').textContent = JSON.stringify(SCHEMA_EXAMPLES[state.schema], null, 2);
+      }
+
+      // Render Partial Series/Episodes (used by both success & locked Short Drama responses)
+      function buildEpisodesSection(episodes, titleText = 'Episodes') {
+        if (!Array.isArray(episodes) || episodes.length === 0) return null;
+        const list = el('div', { className: 'episodes-list' });
+        for (const ep of episodes) {
+          const safeEpUrl = safeHttpUrl(ep.url);
+          const metaChildren = [];
+          if (ep.durationFormatted && ep.duration > 0) {
+            metaChildren.push(el('span', { className: 'badge badge-neutral', text: ep.durationFormatted }));
+          }
+          metaChildren.push(
+            el('span', {
+              className: `badge ${ep.isLocked ? 'badge-warn' : 'badge-success'}`,
+              text: ep.isLocked ? 'Locked / Paid' : 'Free',
+            })
+          );
+          if (!ep.isLocked && safeEpUrl) {
+            metaChildren.push(
+              el('button', {
+                type: 'button',
+                className: 'btn-secondary',
+                text: 'Extract',
+                onclick: () => {
+                  urlInput.value = safeEpUrl;
+                  runExtraction();
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                },
+              })
+            );
+          }
+          list.appendChild(
+            el('div', { className: 'episode-row' }, [
+              el('div', { className: 'episode-info' }, [
+                el('span', { className: 'ep-num', text: `EP ${ep.episodeNumber || '?'}` }),
+                el('span', { className: 'ep-title', text: ep.title || `Episode ${ep.episodeNumber || ''}` }),
+              ]),
+              el('div', { className: 'ep-meta' }, metaChildren),
+            ])
+          );
+        }
+
+        return el('div', { className: 'episodes-section' }, [
+          el('div', { className: 'downloads-title', text: `${titleText} (${episodes.length})` }),
+          list,
+        ]);
+      }
+
+      function renderError(status, payload) {
+        resultArea.innerHTML = '';
+        resultArea.classList.add('visible');
+
+        const alertBox = el('div', { className: 'alert alert-error', role: 'alert' }, [
+          el('div', { className: 'alert-head' }, [
+            el('span', { className: 'badge badge-danger', text: `HTTP ${status || 'ERR'}` }),
+            payload.code ? el('span', { className: 'badge badge-danger', text: payload.code }) : null,
+            el('span', { text: payload.message || 'Extraction failed.' }),
+          ]),
+          payload.hint ? el('p', { className: 'alert-hint', text: payload.hint }) : null,
+        ]);
+        resultArea.appendChild(alertBox);
+
+        // Display partial series/episode or oEmbed metadata if the API extracted it
+        if (payload.partialData?.series || payload.partialData?.episodes?.length) {
+          const s = payload.partialData.series || {};
+          const partialCard = el('div', { className: 'result-card' }, [
+            el('div', { className: 'info-col' }, [
+              el('div', { className: 'downloads-title', text: 'Public Metadata Recovered' }),
+              s.title ? el('strong', { text: s.title }) : null,
+              s.desc ? el('p', { className: 'result-desc', text: s.desc }) : null,
+            ]),
+            buildEpisodesSection(payload.partialData.episodes, 'Listed Episodes'),
+          ]);
+          resultArea.appendChild(partialCard);
+        } else if (payload.partialData?.oembed) {
+          const oe = payload.partialData.oembed;
+          const oeCard = el('div', { className: 'result-card' }, [
+            el('div', { className: 'info-col' }, [
+              el('div', { className: 'downloads-title', text: 'Partial Metadata (oEmbed Fallback)' }),
+              oe.title ? el('p', { className: 'result-desc', text: oe.title }) : null,
+              oe.author?.name ? el('span', { className: 'author-handle', text: `Author: ${oe.author.name}` }) : null,
+            ]),
+          ]);
+          resultArea.appendChild(oeCard);
+        }
+      }
+
+      function renderResult(payload) {
+        state.lastJson = payload;
+        const d = payload.data || {};
+        const meta = payload.meta || {};
+        const safeBaseName = `${d.author?.username || 'tiktok'}-${d.id || 'media'}`;
+
+        resultArea.innerHTML = '';
+        resultArea.classList.add('visible');
+
+        const card = el('div', { className: 'result-card' });
+
+        // Top grid: media preview + info/actions
+        const mediaCol = el('div', { className: 'media-col' });
+        const hdUrl = safeHttpUrl(d.video?.hd);
+        const coverUrl = safeHttpUrl(d.thumbnail);
+
+        if (hdUrl) {
+          const videoEl = el('video', {
+            controls: true,
+            playsinline: true,
+            preload: 'metadata',
+            ...(coverUrl ? { poster: coverUrl } : {}),
+            src: hdUrl,
+          });
+          mediaCol.appendChild(videoEl);
+        } else if (coverUrl) {
+          mediaCol.appendChild(el('img', { className: 'cover-img', src: coverUrl, alt: d.desc || d.title || 'TikTok cover' }));
+        } else {
+          mediaCol.appendChild(el('div', { className: 'media-placeholder', text: 'No preview media available' }));
+        }
+
+        const infoCol = el('div', { className: 'info-col' });
+
+        // Author & type badge
+        const authorRow = el('div', { className: 'author-bar' });
+        const identity = el('div', { className: 'author-identity' });
+        const avatarUrl = safeHttpUrl(d.author?.avatar);
+        if (avatarUrl) {
+          identity.appendChild(el('img', { className: 'avatar', src: avatarUrl, alt: d.author?.name || 'Author avatar' }));
+        } else {
+          const initial = (d.author?.name || d.author?.username || 'T').slice(0, 1).toUpperCase();
+          identity.appendChild(el('div', { className: 'avatar', text: initial }));
+        }
+        identity.appendChild(
+          el('div', {}, [
+            el('div', { className: 'author-name' }, [
+              el('span', { text: d.author?.name || d.author?.username || 'TikTok Post' }),
+              d.author?.verified ? el('span', { className: 'badge badge-accent', text: 'Verified' }) : null,
+            ]),
+            d.author?.username ? el('div', { className: 'author-handle', text: `@${d.author.username}` }) : null,
+          ])
+        );
+        authorRow.appendChild(identity);
+
+        const badges = el('div', { className: 'sample-chips' }, [
+          el('span', { className: 'badge badge-accent', text: d.type || 'video' }),
+          d.privacy?.isPrivate ? el('span', { className: 'badge badge-warn', text: 'Private (Authorized)' }) : null,
+          d.durationFormatted && d.duration > 0 ? el('span', { className: 'badge badge-neutral', text: d.durationFormatted }) : null,
+        ]);
+        authorRow.appendChild(badges);
+        infoCol.appendChild(authorRow);
+
+        // Title / desc
+        if (d.title) {
+          infoCol.appendChild(el('strong', { text: d.title }));
+        }
+        if (d.desc) {
+          infoCol.appendChild(el('p', { className: 'result-desc', text: d.desc }));
+        }
+
+        // Stats strip
+        if (d.statistics) {
+          infoCol.appendChild(
+            el('div', { className: 'stats-strip' }, [
+              el('div', { className: 'stat-item' }, [el('span', { className: 'stat-val', text: d.statistics.views || '0' }), el('span', { className: 'stat-label', text: 'Views' })]),
+              el('div', { className: 'stat-item' }, [el('span', { className: 'stat-val', text: d.statistics.likes || '0' }), el('span', { className: 'stat-label', text: 'Likes' })]),
+              el('div', { className: 'stat-item' }, [el('span', { className: 'stat-val', text: d.statistics.comments || '0' }), el('span', { className: 'stat-label', text: 'Comments' })]),
+              el('div', { className: 'stat-item' }, [el('span', { className: 'stat-val', text: d.statistics.shares || '0' }), el('span', { className: 'stat-label', text: 'Shares' })]),
+              d.statistics.bookmarks && d.statistics.bookmarks !== '0'
+                ? el('div', { className: 'stat-item' }, [el('span', { className: 'stat-val', text: d.statistics.bookmarks }), el('span', { className: 'stat-label', text: 'Saves' })])
+                : null,
+              d.region && d.region !== 'Unknown'
+                ? el('div', { className: 'stat-item' }, [el('span', { className: 'stat-val', text: d.region }), el('span', { className: 'stat-label', text: 'Region' })])
+                : null,
+            ])
+          );
+        }
+
+        // Video downloads
+        const noWmList = Array.isArray(d.video?.noWatermark) ? d.video.noWatermark : [];
+        const wmList = Array.isArray(d.video?.withWatermark) ? d.video.withWatermark : [];
+        if (noWmList.length > 0 || wmList.length > 0) {
+          const actions = el('div', { className: 'download-actions' });
+          noWmList.slice(0, 3).forEach((q, idx) => {
+            const safeQ = safeHttpUrl(q.url);
+            if (!safeQ) return;
+            const sizeTxt = q.size && q.size !== 'Unknown' ? ` (${q.size})` : '';
+            actions.appendChild(
+              el('a', {
+                className: idx === 0 ? 'btn-download' : 'btn-secondary',
+                href: buildProxyUrl(safeQ, `${safeBaseName}-${q.quality || 'video'}.mp4`),
+                text: `Download ${q.quality || 'Video'}${sizeTxt}`,
+              })
+            );
+          });
+          if (wmList[0] && safeHttpUrl(wmList[0].url)) {
+            actions.appendChild(
+              el('a', {
+                className: 'btn-secondary',
+                href: buildProxyUrl(safeHttpUrl(wmList[0].url), `${safeBaseName}-watermarked.mp4`),
+                text: 'Watermarked',
+              })
+            );
+          }
+          if (hdUrl) {
+            actions.appendChild(
+              el('a', {
+                className: 'btn-secondary',
+                href: hdUrl,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                text: 'Open Direct URL',
+              })
+            );
+          }
+          infoCol.appendChild(
+            el('div', { className: 'downloads-block' }, [
+              el('div', { className: 'downloads-title', text: 'Video Downloads (via /api/proxy)' }),
+              actions,
+            ])
+          );
+        }
+
+        // Audio player & MP3 download
+        const musicUrl = safeHttpUrl(d.music?.url);
+        if (musicUrl) {
+          infoCol.appendChild(
+            el('div', { className: 'audio-bar' }, [
+              el('div', { className: 'audio-meta' }, [
+                el('span', {}, [
+                  el('strong', { text: d.music.title || 'Original Sound' }),
+                  d.music.author ? document.createTextNode(` · ${d.music.author}`) : null,
+                ]),
+                el('a', {
+                  className: 'btn-secondary',
+                  href: buildProxyUrl(musicUrl, `${safeBaseName}-audio.mp3`),
+                  text: 'Download MP3',
+                }),
+              ]),
+              el('audio', { controls: true, preload: 'none', src: musicUrl }),
+            ])
+          );
+        }
+
+        // Captions / Subtitles
+        if (Array.isArray(d.subtitles) && d.subtitles.length > 0) {
+          const subRow = el('div', { className: 'download-actions' });
+          d.subtitles.slice(0, 4).forEach((s) => {
+            const safeS = safeHttpUrl(s.url);
+            if (!safeS) return;
+            subRow.appendChild(
+              el('a', {
+                className: 'btn-secondary',
+                href: safeS,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                text: `Caption (${s.language})`,
+              })
+            );
+          });
+          infoCol.appendChild(
+            el('div', { className: 'downloads-block' }, [
+              el('div', { className: 'downloads-title', text: 'Subtitles / Captions' }),
+              subRow,
+            ])
+          );
+        }
+
+        card.appendChild(el('div', { className: 'result-grid' }, [mediaCol, infoCol]));
+
+        // Photo Carousel Grid
+        if (Array.isArray(d.images) && d.images.length > 0) {
+          const photoGrid = el('div', { className: 'photo-grid' });
+          d.images.forEach((img, i) => {
+            const safeImg = safeHttpUrl(img.url);
+            if (!safeImg) return;
+            photoGrid.appendChild(
+              el('div', { className: 'photo-tile' }, [
+                el('img', { src: safeImg, alt: `Slide ${i + 1}`, loading: 'lazy' }),
+                el('a', {
+                  className: 'btn-secondary',
+                  href: buildProxyUrl(safeImg, `${safeBaseName}-slide-${i + 1}.jpg`),
+                  text: `Save #${i + 1}`,
+                }),
+              ])
+            );
+          });
+          card.appendChild(photoGrid);
+        }
+
+        // Drama / Playlist episodes
+        const epBlock = buildEpisodesSection(d.episodes, d.series?.title ? `${d.series.title} — Episodes` : 'Episodes');
+        if (epBlock) card.appendChild(epBlock);
+
+        // Diagnostic Meta Footer + Raw JSON Toggle
+        const jsonDrawer = el('pre', { className: 'json-drawer', text: JSON.stringify(payload, null, 2) });
+        const toggleJsonBtn = el('button', {
+          type: 'button',
+          className: 'btn-secondary',
+          text: 'View JSON',
+          onclick: () => {
+            const isOpen = jsonDrawer.classList.toggle('open');
+            toggleJsonBtn.textContent = isOpen ? 'Hide JSON' : 'View JSON';
+          },
+        });
+        const copyJsonBtn = el('button', {
+          type: 'button',
+          className: 'btn-secondary',
+          text: 'Copy JSON',
+          onclick: () => copyText(JSON.stringify(payload, null, 2), copyJsonBtn, 'Copy JSON'),
+        });
+
+        card.appendChild(
+          el('div', { className: 'meta-footer' }, [
+            el('div', { className: 'meta-pills' }, [
+              el('span', { text: `source: ${meta.source || '—'}` }),
+              el('span', { text: `platform: ${meta.platform || '—'}` }),
+              el('span', { text: `kind: ${meta.contentKind || '—'}` }),
+              meta.responseTimeMs !== undefined ? el('span', { text: `${meta.responseTimeMs}ms` }) : null,
+              meta.authenticated ? el('span', { className: 'badge badge-warn', text: 'authenticated' }) : null,
+            ]),
+            el('div', { className: 'sample-chips' }, [toggleJsonBtn, copyJsonBtn]),
+          ])
+        );
+        card.appendChild(jsonDrawer);
+
+        resultArea.appendChild(card);
+
+        // Track non-authenticated recent lookups in memory only (never stores cookies)
+        if (!meta.authenticated) {
+          const entryUrl = urlInput.value.trim();
+          const label = (d.author?.username ? `@${d.author.username}` : d.title || d.type || 'Item').slice(0, 22);
+          state.history = [{ url: entryUrl, label }, ...state.history.filter((h) => h.url !== entryUrl)].slice(0, 5);
+          renderHistory();
+        }
+      }
+
+      function renderHistory() {
+        if (state.history.length === 0) {
+          historyBar.classList.remove('visible');
+          return;
+        }
+        historyBar.classList.add('visible');
+        historyChips.innerHTML = '';
+        for (const item of state.history) {
+          historyChips.appendChild(
+            el('button', {
+              type: 'button',
+              className: 'chip',
+              text: item.label,
+              title: item.url,
+              onclick: () => {
+                urlInput.value = item.url;
+                renderCodeSnippet();
+                runExtraction();
+              },
+            })
+          );
+        }
+      }
+
+      function setLoading(loading) {
+        extractBtn.disabled = loading;
+        extractBtn.innerHTML = '';
+        if (loading) {
+          extractBtn.appendChild(el('span', { className: 'spinner', 'aria-hidden': 'true' }));
+          extractBtn.appendChild(el('span', { text: 'Extracting…' }));
+        } else {
+          extractBtn.appendChild(el('span', { id: 'extract-btn-label', text: 'Extract Media' }));
+        }
+      }
+
+      async function runExtraction() {
+        const rawUrl = urlInput.value.trim();
+        if (!rawUrl) {
+          renderError(400, {
+            code: 'MISSING_URL',
+            message: 'Paste a TikTok link, share text, or numeric video ID first.',
+          });
+          urlInput.focus();
+          return;
+        }
+
+        const base = getApiBase();
+        const type = typeSelect.value;
+        const hd = hdToggle.checked;
+        const cookie = cookieInput.value.trim();
+
+        setLoading(true);
+        try {
+          let response;
+          if (cookie) {
+            // Never put cookies in URL query strings; always send via POST body.
+            response = await fetch(`${base}/api/download`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ url: rawUrl, type, hd, cookie }),
+            });
+          } else {
+            const params = new URLSearchParams({ url: rawUrl, type, hd: String(hd) });
+            response = await fetch(`${base}/api/download?${params.toString()}`, {
+              method: 'GET',
+            });
+          }
+
+          let payload;
+          try {
+            payload = await response.json();
+          } catch {
+            payload = { code: 'INVALID_RESPONSE', message: 'API did not return valid JSON.' };
+          }
+
+          if (!response.ok || payload.status !== 'success') {
+            renderError(response.status, payload);
+          } else {
+            renderResult(payload);
+          }
+        } catch (err) {
+          renderError(0, {
+            code: 'NETWORK_ERROR',
+            message: `Could not reach ${base}/api/download.`,
+            hint: isFileOrigin
+              ? 'Open Request Options and verify your API Base URL is running with CORS enabled.'
+              : 'Check your connection or verify the API server is running.',
+          });
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      // Event Wiring
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        runExtraction();
+      });
+
+      urlInput.addEventListener('input', renderCodeSnippet);
+      apiBaseInput.addEventListener('change', () => {
+        renderCodeSnippet();
+        checkHealth();
+      });
+
+      $('paste-btn').addEventListener('click', async () => {
+        try {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            urlInput.value = text.trim();
+            renderCodeSnippet();
+            urlInput.focus();
+          }
+        } catch {
+          urlInput.focus();
+        }
+      });
+
+      $('clear-btn').addEventListener('click', () => {
+        urlInput.value = '';
+        resultArea.classList.remove('visible');
+        resultArea.innerHTML = '';
+        renderCodeSnippet();
+        urlInput.focus();
+      });
+
+      optionsToggle.addEventListener('click', () => {
+        const open = optionsDrawer.classList.toggle('open');
+        optionsToggle.setAttribute('aria-expanded', String(open));
+      });
+
+      $('toggle-cookie-btn').addEventListener('click', (e) => {
+        const isPw = cookieInput.type === 'password';
+        cookieInput.type = isPw ? 'text' : 'password';
+        e.currentTarget.textContent = isPw ? 'Hide' : 'Show';
+      });
+
+      document.querySelectorAll('.chip[data-sample]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          urlInput.value = chip.dataset.sample || '';
+          renderCodeSnippet();
+          urlInput.focus();
+        });
+      });
+
+      document.querySelectorAll('.tab-btn[data-endpoint]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn[data-endpoint]').forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          state.endpoint = btn.dataset.endpoint;
+          renderEndpointDocs();
+        });
+      });
+
+      document.querySelectorAll('.console-tab[data-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.console-tab[data-lang]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.lang = btn.dataset.lang;
+          renderCodeSnippet();
+        });
+      });
+
+      document.querySelectorAll('.console-tab[data-schema]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.console-tab[data-schema]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.schema = btn.dataset.schema;
+          renderSchema();
+        });
+      });
+
+      $('copy-snippet-btn').addEventListener('click', (e) => {
+        copyText($('code-snippet').textContent, e.currentTarget, 'Copy');
+      });
+
+      $('copy-schema-btn').addEventListener('click', (e) => {
+        copyText($('schema-preview').textContent, e.currentTarget, 'Copy JSON');
+      });
+
+      // Initialize
+      renderEndpointDocs();
+      renderSchema();
+      checkHealth();
+    })();
+  </script>
+</body>
+</html>
